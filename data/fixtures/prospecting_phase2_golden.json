@@ -1,0 +1,390 @@
+{
+  "seed_rows": [
+    {
+      "Company Name": "Seed One",
+      "Company Domain": "seed-one.example.com",
+      "Company Description": "Data governance, analytics execution and reporting consistency.",
+      "Company Number of Employees": "500-1000",
+      "Company Main Industry": "Financial Services",
+      "Company Country ISO": "NL"
+    },
+    {
+      "Company Name": "Seed Two",
+      "Company Domain": "seed-two.example.com",
+      "Company Description": "Data governance, analytics execution and reporting consistency across operations.",
+      "Company Number of Employees": "2001-5000",
+      "Company Main Industry": "Financial Services",
+      "Company Country ISO": "DE"
+    }
+  ],
+  "profile": {
+    "name": "consumer_profile",
+    "countries": [
+      "NL"
+    ],
+    "segment_target": "mid_market",
+    "theme": "supply chain visibility, inventory planning and customer analytics",
+    "search_text_ideas": [
+      "supply chain visibility inventory planning",
+      "retail reporting reliability customer analytics"
+    ],
+    "max_search_results": 10,
+    "max_enrich_candidates": 3,
+    "priority_order": 10
+  },
+  "cases": [
+    {
+      "name": "accepted_bank",
+      "raw_search": {
+        "companyId": "101",
+        "companyName": "Good Match Bank",
+        "fqdn": "https://good-match-bank.example.com",
+        "companyDescription": "Data governance, analytics execution and reporting consistency for finance teams.",
+        "companyCountryIso": "NL",
+        "companyMainIndustry": "Financial Services",
+        "companyEmployeesCount": "700"
+      },
+      "raw_enrich": {},
+      "expected": {
+        "normalized": {
+          "company_domain": "example.com",
+          "company_id": "101",
+          "company_name": "Good Match Bank",
+          "country": "NL",
+          "description": "Data governance, analytics execution and reporting consistency for finance teams.",
+          "employee_count": 700,
+          "industry": "financial_services",
+          "website": ""
+        },
+        "segment": {
+          "value": "mid_market",
+          "source": "employee_count"
+        },
+        "theme_match": {
+          "score": 0.12,
+          "keywords": [
+            "reporting",
+            "analytics"
+          ],
+          "filtered": false
+        },
+        "service_firm": {
+          "rejected": false,
+          "matches": [],
+          "override": false
+        },
+        "hard_icp": {
+          "passes": true,
+          "reason": ""
+        },
+        "lookalike": {
+          "score": 47,
+          "keywords": [],
+          "components": {
+            "description_relevance": 0.12,
+            "employee_similarity": 0.35,
+            "keyword_similarity": 0.0
+          },
+          "score_band": "0.45+",
+          "override_matches": [
+            "bank"
+          ],
+          "threshold_ratio": 0.0
+        }
+      }
+    },
+    {
+      "name": "rejected_small_company",
+      "raw_search": {
+        "companyId": "102",
+        "companyName": "Too Small Co",
+        "fqdn": "https://too-small.example.com",
+        "companyDescription": "Data governance, analytics execution and reporting consistency.",
+        "companyCountryIso": "NL",
+        "companyMainIndustry": "Financial Services",
+        "companyEmployeesCount": "200"
+      },
+      "raw_enrich": {},
+      "expected": {
+        "normalized": {
+          "company_domain": "example.com",
+          "company_id": "102",
+          "company_name": "Too Small Co",
+          "country": "NL",
+          "description": "Data governance, analytics execution and reporting consistency.",
+          "employee_count": 200,
+          "industry": "financial_services",
+          "website": ""
+        },
+        "segment": {
+          "value": null,
+          "source": "employee_count"
+        },
+        "theme_match": {
+          "score": 0.12,
+          "keywords": [
+            "reporting",
+            "analytics"
+          ],
+          "filtered": false
+        },
+        "service_firm": {
+          "rejected": false,
+          "matches": [],
+          "override": false
+        },
+        "hard_icp": {
+          "passes": false,
+          "reason": "employee_count=200"
+        },
+        "lookalike": {
+          "score": null,
+          "keywords": [],
+          "components": {},
+          "score_band": "",
+          "override_matches": [],
+          "threshold_ratio": null
+        }
+      }
+    },
+    {
+      "name": "partial_unknown_metadata",
+      "raw_search": {
+        "companyId": "103",
+        "companyName": "Missing Count Co",
+        "fqdn": "https://missing-count.example.com",
+        "companyDescription": "Data governance, analytics execution and reporting consistency.",
+        "companyCountryIso": "NL",
+        "companyMainIndustry": "Financial Services"
+      },
+      "raw_enrich": {},
+      "expected": {
+        "normalized": {
+          "company_domain": "example.com",
+          "company_id": "103",
+          "company_name": "Missing Count Co",
+          "country": "NL",
+          "description": "Data governance, analytics execution and reporting consistency.",
+          "employee_count": null,
+          "industry": "financial_services",
+          "website": ""
+        },
+        "segment": {
+          "value": "unknown",
+          "source": "unknown_missing_data"
+        },
+        "theme_match": {
+          "score": 0.12,
+          "keywords": [
+            "reporting",
+            "analytics"
+          ],
+          "filtered": false
+        },
+        "service_firm": {
+          "rejected": false,
+          "matches": [],
+          "override": false
+        },
+        "hard_icp": {
+          "passes": true,
+          "reason": ""
+        },
+        "lookalike": {
+          "score": 9,
+          "keywords": [],
+          "components": {
+            "description_relevance": 0.09,
+            "employee_similarity": 0.0,
+            "keyword_similarity": 0.0
+          },
+          "score_band": "0.00-0.24",
+          "override_matches": [],
+          "threshold_ratio": 0.35
+        }
+      }
+    },
+    {
+      "name": "service_firm_soft",
+      "raw_search": {
+        "companyId": "104",
+        "companyName": "Ops Advisory Partners",
+        "fqdn": "https://ops-advisory.example.com",
+        "companyDescription": "Advisory firm supporting our clients with managed services and platform engineering assignments.",
+        "companyCountryIso": "NL",
+        "companyMainIndustry": "Technology",
+        "companyEmployeesCount": "400"
+      },
+      "raw_enrich": {},
+      "expected": {
+        "normalized": {
+          "company_domain": "example.com",
+          "company_id": "104",
+          "company_name": "Ops Advisory Partners",
+          "country": "NL",
+          "description": "Advisory firm supporting our clients with managed services and platform engineering assignments.",
+          "employee_count": 400,
+          "industry": "technology",
+          "website": ""
+        },
+        "segment": {
+          "value": "mid_market",
+          "source": "employee_count"
+        },
+        "theme_match": {
+          "score": 0.0,
+          "keywords": [],
+          "filtered": false
+        },
+        "service_firm": {
+          "rejected": true,
+          "matches": [
+            "advisory firm"
+          ],
+          "override": false
+        },
+        "hard_icp": {
+          "passes": false,
+          "reason": "exclude_service_firm"
+        },
+        "lookalike": {
+          "score": null,
+          "keywords": [],
+          "components": {},
+          "score_band": "",
+          "override_matches": [],
+          "threshold_ratio": null
+        }
+      }
+    },
+    {
+      "name": "tricky_enrich_shape",
+      "raw_search": {
+        "id": 13550799,
+        "name": "Syntel",
+        "fqdn": "www.syntel.nl",
+        "description": "Search-level description only."
+      },
+      "raw_enrich": {
+        "id": 13550799,
+        "name": "Syntel",
+        "countryIso2": "NL",
+        "country": "Netherlands",
+        "employees": "51 - 200",
+        "companySize": {
+          "employeesInLinkedin": 134,
+          "max": 200,
+          "min": 51
+        },
+        "industryPrimaryGroupDetails": {
+          "sics": [
+            {
+              "sic": 8742,
+              "description": "Management consulting services"
+            }
+          ]
+        },
+        "description": "Syntel provides software platforms for banks and insurers.",
+        "domains": {
+          "homepage": "syntel.nl"
+        },
+        "fqdn": "www.syntel.nl"
+      },
+      "expected": {
+        "normalized": {
+          "company_domain": "syntel.nl",
+          "company_id": "13550799",
+          "company_name": "Syntel",
+          "country": "NL",
+          "description": "Syntel provides software platforms for banks and insurers.",
+          "employee_count": 134,
+          "industry": "management_consulting_services",
+          "website": ""
+        },
+        "segment": {
+          "value": null,
+          "source": "employee_count"
+        },
+        "theme_match": {
+          "score": 0.0,
+          "keywords": [],
+          "filtered": false
+        },
+        "service_firm": {
+          "rejected": true,
+          "matches": [
+            "consulting"
+          ],
+          "override": false
+        },
+        "hard_icp": {
+          "passes": false,
+          "reason": "exclude_service_firm"
+        },
+        "lookalike": {
+          "score": null,
+          "keywords": [],
+          "components": {},
+          "score_band": "",
+          "override_matches": [],
+          "threshold_ratio": null
+        }
+      }
+    },
+    {
+      "name": "theme_mismatch",
+      "raw_search": {
+        "companyId": "105",
+        "companyName": "Generic Services Co",
+        "fqdn": "https://generic-services.example.com",
+        "companyDescription": "Industrial employer focused on workplace safety, metal fabrication, maintenance routines, procurement control, engineering standards, plant efficiency and internal operations across multiple factories.",
+        "companyCountryIso": "NL",
+        "companyMainIndustry": "Retail",
+        "companyEmployeesCount": "900"
+      },
+      "raw_enrich": {},
+      "expected": {
+        "normalized": {
+          "company_domain": "example.com",
+          "company_id": "105",
+          "company_name": "Generic Services Co",
+          "country": "NL",
+          "description": "Industrial employer focused on workplace safety, metal fabrication, maintenance routines, procurement control, engineering standards, plant efficiency and internal operations across multiple factories.",
+          "employee_count": 900,
+          "industry": "retail/e-commerce",
+          "website": ""
+        },
+        "segment": {
+          "value": "mid_market",
+          "source": "employee_count"
+        },
+        "theme_match": {
+          "score": 0.0,
+          "keywords": [],
+          "filtered": true
+        },
+        "service_firm": {
+          "rejected": false,
+          "matches": [],
+          "override": false
+        },
+        "hard_icp": {
+          "passes": true,
+          "reason": ""
+        },
+        "lookalike": {
+          "score": 47,
+          "keywords": [],
+          "components": {
+            "description_relevance": 0.12,
+            "employee_similarity": 0.35,
+            "keyword_similarity": 0.0
+          },
+          "score_band": "0.45+",
+          "override_matches": [],
+          "threshold_ratio": 0.45
+        }
+      }
+    }
+  ]
+}
